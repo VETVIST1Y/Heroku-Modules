@@ -2,7 +2,7 @@
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
 # scope: heroku_only
 
-__version__ = (1, 0, 2)
+__version__ = (1, 0, 0)
 import copy
 import asyncio
 import calendar
@@ -875,7 +875,7 @@ class VetkaArchivePlusMod(loader.Module):
     @loader.owner
     async def vap(self, message):
         """Архив и поиск — команды и состояние."""
-        text = '<b>VetkaArchivePlus · 1.0.2</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
+        text = '<b>VetkaArchivePlus · 1.0.0</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
         busy = self._active or (self._ve_job and not self._ve_job.done()) or self._search_lock.locked()
         text += "\n\n" + ("Есть активные задачи" if busy else "Нет активных задач")
         await utils.answer(message, text)

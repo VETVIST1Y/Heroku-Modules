@@ -2,7 +2,7 @@
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
 # scope: heroku_only
 
-__version__ = (1, 0, 1)
+__version__ = (1, 0, 0)
 import copy
 _VERSION = ".".join(map(str, __version__))
 import asyncio
@@ -205,7 +205,7 @@ class VetkaNotifyMod(loader.Module):
     @loader.owner
     async def vnotify(self, message):
         """Уведомления и автоответы — команды и состояние."""
-        text = '<b>VetkaNotify · 1.0.1</b>\n\n<b>Упоминания</b>\n<code>.vm</code> · <code>.vmhelp</code> · <code>.vmnotifystatus</code>\n\n<b>Мониторинг</b>\n<code>.vwatch</code> · <code>.vwstats</code> · <code>.vwlogs</code>\n\n<b>Настройки</b>\n<code>.cfg VetkaNotify</code>'
+        text = '<b>VetkaNotify · 1.0.0</b>\n\n<b>Упоминания</b>\n<code>.vm</code> · <code>.vmhelp</code> · <code>.vmnotifystatus</code>\n\n<b>Мониторинг</b>\n<code>.vwatch</code> · <code>.vwstats</code> · <code>.vwlogs</code>\n\n<b>Настройки</b>\n<code>.cfg VetkaNotify</code>'
         text += "\n\nМониторинг: " + ("вкл." if self.get("enabled") else "выкл.")
         text += " · Упоминания: " + ("вкл." if self.config["notifications"] and self._notify_config().get("enabled") else "выкл.")
         await utils.answer(message, text)

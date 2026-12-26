@@ -10,9 +10,9 @@
 
 | Комплект | Что объединяет | Меню |
 | --- | --- | --- |
-| [**VetkaArchivePlus 1.0.2**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
-| [**VetkaManager**](VetkaManagerMod.py) | VetkaModules и VetkaCheck — каталог и статический анализ кода | `.vmanager` |
-| [**VetkaNotify 1.0.1**](VetkaNotifyMod.py) | VetkaWatch и VetkaMention — события чатов, упоминания и автоответы | `.vnotify` |
+| [**VetkaArchivePlus 1.0.0**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
+| [**VetkaManager 1.0.0**](VetkaManagerMod.py) | VetkaModules и VetkaCheck — каталог и статический анализ кода | `.vmanager` |
+| [**VetkaNotify 1.0.0**](VetkaNotifyMod.py) | VetkaWatch и VetkaMention — события чатов, упоминания и автоответы | `.vnotify` |
 
 Перед переходом дождись окончания активных задач, сохрани резервную копию и выгрузи только модули из выбранной строки через `.unloadmod ИмяМодуля`. При первом запуске комплект копирует доступные настройки из базы Heroku. Проверь их в `.cfg`. Для VetkaNotify сохраняются прежние пути к журналу Watch и медиа Mention. При откате новые настройки автоматически обратно не переносятся.
 
