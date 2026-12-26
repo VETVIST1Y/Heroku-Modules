@@ -18,7 +18,7 @@ from herokutl.tl.types import (
 )
 from .. import loader, utils
 
-__version__ = (1, 0, 1)
+__version__ = (1, 0, 0)
 
 
 @loader.tds
