@@ -13,8 +13,10 @@
 | [**VetkaWatch**](VetkaWatchMod.py) | Сообщает об исчезновении диалогов и изменении прав через бота Heroku | `.vwatch` |
 | [**VetkaCircle**](VetkaCircleMod.py) | Превращает видео в обычный или одноразовый кружок | `.circlehelp` |
 | [**VetkaArchive**](VetkaArchiveMod.py) | Создаёт архив переписки за выбранный период | `.vahelp` |
+| [**VetkaExport**](VetkaExportMod.py) | Сохраняет личную переписку в TXT без вложений. Запуск только из Избранного | `.vexporthelp` |
+| [**VetkaTimeSearch**](VetkaTimeSearchMod.py) | Ищет сообщения по времени, автору, ссылке или тексту. Для другого чата запускай из Избранного | `.vtimehelp` |
 | [**VetkaEmoji**](VetkaEmojiMod.py) | Сохраняет кастомные эмодзи и ищет их в коллекции | `.vemojihelp` |
-| [**VetkaMention**](VetkaMentionMod.py) | Настраивает уведомления и автоответы на упоминания | `.vmhelp` |
+| [**VetkaMention**](VetkaMentionMod.py) | Уведомления, автоответы, реакции и меню `.vm` в Избранном | `.vmhelp` |
 | [**VetkaModules**](VetkaModulesMod.py) | Показывает установленные модули и позволяет управлять ими | `.vmods` |
 | [**VetkaCheck**](VetkaCheckMod.py) | Анализирует файл, HTTPS-ссылку или установленный модуль | `.vcheck` |
 | [**VetkaUpload**](VetkaUploadMod.py) | Загружает фото на ImgBB и возвращает прямую ссылку | `.upload` |

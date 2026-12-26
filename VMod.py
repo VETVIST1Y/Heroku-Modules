@@ -12,12 +12,12 @@ import logging
 import aiohttp
 from herokutl.tl import functions as tl_functions, types as tl_types
 
-from telethon.tl.types import User
+from herokutl.tl.types import User
 
 
 BANNER_URL = "https://i.ibb.co/kgBS5zKN/IMG-0066.jpg"
 logger = logging.getLogger(__name__)
-__version__ = (1, 0, 0)
+__version__ = (1, 0, 1)
 
 
 @loader.tds
