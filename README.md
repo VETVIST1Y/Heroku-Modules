@@ -10,7 +10,7 @@
 
 | Комплект | Что объединяет | Меню |
 | --- | --- | --- |
-| [**VetkaArchivePlus 1.0.1**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
+| [**VetkaArchivePlus 1.0.2**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
 | [**VetkaManager**](VetkaManagerMod.py) | VetkaModules и VetkaCheck — каталог и статический анализ кода | `.vmanager` |
 | [**VetkaNotify 1.0.1**](VetkaNotifyMod.py) | VetkaWatch и VetkaMention — события чатов, упоминания и автоответы | `.vnotify` |
 
