@@ -2,7 +2,7 @@
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
 # scope: heroku_only
 
-__version__ = (1, 0, 0)
+__version__ = (1, 0, 1)
 import copy
 import asyncio
 import calendar
@@ -835,9 +835,9 @@ class VetkaArchivePlusMod(loader.Module):
     _previous = {'VetkaArchiveMod': [], 'VetkaExportMod': [], 'VetkaTimeSearchMod': ['timezone']}
 
     def _migrate(self):
-        if self.get("migrated_v1", False):
+        if self.get("migrated_v2", False):
             return
-        missing = object()
+        missing = None  # Heroku deep-copies default values.
         for source, keys in self._previous.items():
             for key in keys:
                 value = self._db.get(source, key, missing)
@@ -848,7 +848,7 @@ class VetkaArchivePlusMod(loader.Module):
                 for k, v in (self._db.get(source, "__config__", {}) or {}).items():
                     if k in self.config and k not in own:
                         self.config[k] = copy.deepcopy(v)
-        self.set("migrated_v1", True)
+        self.set("migrated_v2", True)
 
     async def client_ready(self):
         conflicts = [type(m).__name__ for m in self.allmodules.modules if type(m).__name__ in self._previous]
@@ -875,7 +875,7 @@ class VetkaArchivePlusMod(loader.Module):
     @loader.owner
     async def vap(self, message):
         """Архив и поиск — команды и состояние."""
-        text = '<b>VetkaArchivePlus · 1.0.0</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
+        text = '<b>VetkaArchivePlus · 1.0.1</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
         busy = self._active or (self._ve_job and not self._ve_job.done()) or self._search_lock.locked()
         text += "\n\n" + ("Есть активные задачи" if busy else "Нет активных задач")
         await utils.answer(message, text)
