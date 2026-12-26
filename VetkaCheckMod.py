@@ -1,6 +1,6 @@
 # meta developer: @dima_vetvistiy
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
-__version__ = (1, 0, 0)
+__version__ = (1, 0, 1)
 import ast
 import asyncio
 import html
@@ -9,6 +9,7 @@ import io
 import ipaddress
 import re
 import socket
+import sys
 from urllib.parse import urlsplit
 import aiohttp
 from aiohttp.abc import AbstractResolver
@@ -131,8 +132,20 @@ class VetkaCheckMod(loader.Module):
     def _installed(self, mod):
         name = type(mod).__name__
         try:
-            module = inspect.getmodule(type(mod))
-            source = inspect.getsource(module) if module else inspect.getsource(type(mod))
+            # Heroku loads external modules from strings, so inspect may fail.
+            source = getattr(mod, "__source__", None)
+            if not isinstance(source, str) or not source.strip():
+                module_name = type(mod).__module__
+                module = sys.modules.get(module_name)
+                source_loader = getattr(module, "__loader__", None)
+                if (module is not None
+                        and getattr(module, type(mod).__name__, None) is type(mod)
+                        and isinstance(source_loader, loader.StringLoader)):
+                    source = source_loader.get_source(module_name)
+                else:
+                    source = inspect.getsource(module) if module else inspect.getsource(type(mod))
+            if not isinstance(source, str) or not source.strip():
+                return name, 'Не проверен', ['Исходник текущей версии недоступен']
             risk, lines = analyze(source)
             return name,risk,lines
         except Exception:
@@ -157,7 +170,7 @@ class VetkaCheckMod(loader.Module):
                 elif arg:
                     mod = self.lookup(arg)
                     if not mod: raise ValueError('Модуль не найден')
-                    return await self._show(message,[self._installed(mod)])
+                    return await self._show(message, [await asyncio.to_thread(self._installed, mod)])
                 else: raise ValueError('Укажи ссылку, название или ответь на файл')
             risk, lines = await asyncio.to_thread(analyze,source)
             await self._show(message,[(name,risk,lines)])
