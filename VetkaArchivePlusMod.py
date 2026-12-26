@@ -2,7 +2,7 @@
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
 # scope: heroku_only
 
-__version__ = (1, 0, 1)
+__version__ = (1, 0, 2)
 import copy
 import asyncio
 import calendar
@@ -875,14 +875,14 @@ class VetkaArchivePlusMod(loader.Module):
     @loader.owner
     async def vap(self, message):
         """Архив и поиск — команды и состояние."""
-        text = '<b>VetkaArchivePlus · 1.0.1</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
+        text = '<b>VetkaArchivePlus · 1.0.2</b>\n\n<b>Архив ZIP</b>\n<code>.varchive</code> · <code>.vastatus</code> · <code>.vastop</code> · <code>.vahelp</code>\n\n<b>Экспорт TXT</b>\n<code>.vexport</code> · <code>.vexportcancel</code> · <code>.vexporthelp</code>\n\n<b>Поиск</b>\n<code>.vtime</code> · <code>.vtimetz</code> · <code>.vtimehelp</code>'
         busy = self._active or (self._ve_job and not self._ve_job.done()) or self._search_lock.locked()
         text += "\n\n" + ("Есть активные задачи" if busy else "Нет активных задач")
         await utils.answer(message, text)
 
     async def _archive_client_ready(self):
         self._active = None
-        self._lock = asyncio.Lock()
+        self._archive_start_lock = asyncio.Lock()
         self._base = Path(utils.get_base_dir()).resolve() / (".vetka_archive_" + str(self.tg_id))
         if self._base.is_dir() and not self._base.is_symlink():
             for p in self._base.glob("work-*"):
@@ -958,7 +958,15 @@ class VetkaArchivePlusMod(loader.Module):
         """[чат] [--from автор] [--last N | --dates ДД.ММ.ГГГГ ДД.ММ.ГГГГ] — экспорт в ZIP."""
         if not self._own(message):
             return
-        async with self._lock:
+        if self._archive_start_lock.locked():
+            return await utils.answer(message, "Архив уже открывается. Подожди до 45 секунд.")
+        try:
+            await asyncio.wait_for(self._open_archive(message), timeout=45)
+        except asyncio.TimeoutError:
+            await utils.answer(message, "Не удалось открыть архив за 45 секунд. Повтори команду.")
+
+    async def _open_archive(self, message):
+        async with self._archive_start_lock:
             old = self._active
             if old and (old.task and not old.task.done() or old.busy):
                 return await utils.answer(message, "Задача уже выполняется. Команды — vastatus и vastop.")
@@ -996,6 +1004,11 @@ class VetkaArchivePlusMod(loader.Module):
                 if not j.form:
                     raise _Problem("Не удалось открыть меню. Попробуй в Избранном.")
                 self._expire_later(j)
+            except asyncio.CancelledError:
+                if j is not None and self._active is j:
+                    self._active = None
+                    j.clean()
+                raise
             except Exception as exc:
                 if j is not None and self._active is j:
                     j.clean()
@@ -1021,7 +1034,7 @@ class VetkaArchivePlusMod(loader.Module):
         if self._own(message):
             j = self._active
             await utils.answer(message, j.status if j and j.task and j.status else
-                               ("Открыто меню VetkaArchive." if j else "Активного экспорта нет."))
+                               ("Открыто меню VetkaArchive. Проверь также Избранное." if j else ("Открываю архив…" if self._archive_start_lock.locked() else "Активного экспорта нет.")))
 
     @loader.command()
     @loader.owner
@@ -1137,7 +1150,19 @@ class VetkaArchivePlusMod(loader.Module):
         if warning:
             text += "\n\n" + _NO + " " + escape(warning)
         j.page = page
-        await self._edit(j, text, rows)
+        try:
+            await self._edit(j, text, rows)
+        except _Problem:
+            if self._active is not j:
+                return
+            j.uid = secrets.token_hex(6)
+            _, rows = self._view(j, page)
+            form = await asyncio.wait_for(self.inline.form(
+                text=text, message=self.tg_id, reply_markup=rows,
+                force_me=True, manual_security=True, ttl=86400), timeout=20)
+            if not form:
+                raise _Problem("Не удалось восстановить меню в Избранном.")
+            j.form = form
         if self._active is j:
             self._expire_later(j)
 
