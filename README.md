@@ -4,6 +4,30 @@
 <p align="center"><a href="#catalog">Каталог</a>　/　<a href="#install">Установка</a>　/　<a href="https://t.me/HerokuModulesRU">Канал Vetka</a>　/　<a href="https://github.com/VETVIST1Y">VETVIST1Y</a></p>
 
 <a id="catalog"></a>
+## Комплекты · 1.0.0
+
+Каждый комплект работает отдельно. Выбирай его или соответствующие отдельные модули — команды совпадают.
+
+| Комплект | Что объединяет | Меню |
+| --- | --- | --- |
+| [**VetkaArchivePlus**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
+| [**VetkaManager**](VetkaManagerMod.py) | VetkaModules и VetkaCheck — каталог и статический анализ кода | `.vmanager` |
+| [**VetkaNotify**](VetkaNotifyMod.py) | VetkaWatch и VetkaMention — события чатов, упоминания и автоответы | `.vnotify` |
+
+Перед переходом дождись окончания активных задач, сохрани резервную копию и выгрузи только модули из выбранной строки через `.unloadmod ИмяМодуля`. При первом запуске комплект копирует доступные настройки из базы Heroku. Проверь их в `.cfg`. Для VetkaNotify сохраняются прежние пути к журналу Watch и медиа Mention. При откате новые настройки автоматически обратно не переносятся.
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaArchivePlusMod.py
+```
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaManagerMod.py
+```
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaNotifyMod.py
+```
+
 ## Выбери модуль
 
 Нажми на название, чтобы открыть исходный код. В примерах используется префикс `.`.
