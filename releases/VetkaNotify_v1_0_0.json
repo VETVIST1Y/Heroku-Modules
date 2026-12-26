@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "layout": "compact",
+  "html": "<tg-emoji emoji-id=\"5431449001532594346\">⚡️</tg-emoji> <b>VetkaNotify | v1.0.0</b>\n\nСобирает упоминания и события чатов в одном месте. Можно настроить реакции и автоответы. Если диалог исчез, модуль сообщит об этом, но причину удаётся определить не всегда.\n\n<tg-emoji emoji-id=\"5334882760735598374\">📝</tg-emoji> <b>Команды</b>\n<code>.vnotify</code> — обзор команд\n<code>.vmhelp</code> — настройка упоминаний\n<code>.vwatch</code> — меню мониторинга\n<code>.vwtest</code> — проверить доставку\n\nДля уведомлений выбирай закрытую группу. Их увидят все участники.\n\n<tg-emoji emoji-id=\"5467928559664242360\">❗️</tg-emoji> Перед установкой сохрани резервную копию и выгрузи старые модули, если они установлены — VetkaMention и VetkaWatch.\n\n<b>Юзербот:</b> <tg-emoji emoji-id=\"5393588431026674882\">🪐</tg-emoji><tg-emoji emoji-id=\"5352934134618549768\">🪐</tg-emoji><tg-emoji emoji-id=\"5352663371290271790\">🪐</tg-emoji><tg-emoji emoji-id=\"5350822883314655367\">🪐</tg-emoji>\n<tg-emoji emoji-id=\"5190498849440931467\">👨‍💻</tg-emoji> <b>Разработчик:</b> <a href=\"https://t.me/dima_vetvistiy\">@dima_vetvistiy</a>\n<tg-emoji emoji-id=\"5346181118884331907\">📱</tg-emoji> <b>Исходный код:</b> <a href=\"https://github.com/VETVIST1Y/Heroku-Modules/blob/main/VetkaNotifyMod.py\">GitHub</a>\n\n#VetkaNotify #HerokuModules",
+  "file": "VetkaNotifyMod.py",
+  "commit": "95d75f814ccb2512b8cc6fbe1af4bc985a7cdb7f",
+  "sha256": "40b3267402ea150044bbc7353c87c1868b870f7ab3f7e722c1c130ae73745947"
+}

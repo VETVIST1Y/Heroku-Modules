@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "layout": "compact",
+  "html": "<tg-emoji emoji-id=\"5431449001532594346\">⚡️</tg-emoji> <b>VetkaArchivePlus | v1.0.0</b>\n\nИщет сообщения по тексту и дате, сохраняет переписку в TXT или ZIP с медиа. Перед отправкой в Избранное показывает оценку размера ZIP и ждёт подтверждения.\n\n<tg-emoji emoji-id=\"5334882760735598374\">📝</tg-emoji> <b>Команды</b>\n<code>.vap</code> — обзор команд\n<code>.varchive --last 100</code> — последние 100 сообщений текущего чата\n<code>.vtime --text \"встреча\"</code> — найти сообщения\n<code>.vexporthelp</code> — экспорт в TXT\n\nДля просмотра распакуй ZIP и открой <code>index.html</code>. Архив без пароля.\n\n<tg-emoji emoji-id=\"5467928559664242360\">❗️</tg-emoji> Перед установкой сохрани резервную копию и выгрузи старые модули, если они установлены — VetkaArchive, VetkaExport и VetkaTimeSearch.\n\n<b>Юзербот:</b> <tg-emoji emoji-id=\"5393588431026674882\">🪐</tg-emoji><tg-emoji emoji-id=\"5352934134618549768\">🪐</tg-emoji><tg-emoji emoji-id=\"5352663371290271790\">🪐</tg-emoji><tg-emoji emoji-id=\"5350822883314655367\">🪐</tg-emoji>\n<tg-emoji emoji-id=\"5190498849440931467\">👨‍💻</tg-emoji> <b>Разработчик:</b> <a href=\"https://t.me/dima_vetvistiy\">@dima_vetvistiy</a>\n<tg-emoji emoji-id=\"5346181118884331907\">📱</tg-emoji> <b>Исходный код:</b> <a href=\"https://github.com/VETVIST1Y/Heroku-Modules/blob/main/VetkaArchivePlusMod.py\">GitHub</a>\n\n#VetkaArchivePlus #HerokuModules",
+  "file": "VetkaArchivePlusMod.py",
+  "commit": "95d75f814ccb2512b8cc6fbe1af4bc985a7cdb7f",
+  "sha256": "ad9ce184d7fb99fc21e1e6a3ca469ad31c5c3a7944a7522871b806df46264aee"
+}

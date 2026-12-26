@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "layout": "compact",
+  "html": "<tg-emoji emoji-id=\"5431449001532594346\">⚡️</tg-emoji> <b>VetkaManager | v1.0.0</b>\n\nПоказывает установленные модули и помогает проверить их код. В отчёте видно, какие участки стоит изучить вручную. Проверка не гарантирует безопасность.\n\n<tg-emoji emoji-id=\"5334882760735598374\">📝</tg-emoji> <b>Команды</b>\n<code>.vmanager</code> — обзор команд\n<code>.vmods</code> — открыть каталог\n<code>.vcheck VetkaNotify</code> — проверить установленный модуль по имени\n\n<tg-emoji emoji-id=\"5467928559664242360\">❗️</tg-emoji> Перед установкой сохрани резервную копию и выгрузи старые модули, если они установлены — VetkaModules и VetkaCheck.\n\n<b>Юзербот:</b> <tg-emoji emoji-id=\"5393588431026674882\">🪐</tg-emoji><tg-emoji emoji-id=\"5352934134618549768\">🪐</tg-emoji><tg-emoji emoji-id=\"5352663371290271790\">🪐</tg-emoji><tg-emoji emoji-id=\"5350822883314655367\">🪐</tg-emoji>\n<tg-emoji emoji-id=\"5190498849440931467\">👨‍💻</tg-emoji> <b>Разработчик:</b> <a href=\"https://t.me/dima_vetvistiy\">@dima_vetvistiy</a>\n<tg-emoji emoji-id=\"5346181118884331907\">📱</tg-emoji> <b>Исходный код:</b> <a href=\"https://github.com/VETVIST1Y/Heroku-Modules/blob/main/VetkaManagerMod.py\">GitHub</a>\n\n#VetkaManager #HerokuModules",
+  "file": "VetkaManagerMod.py",
+  "commit": "95d75f814ccb2512b8cc6fbe1af4bc985a7cdb7f",
+  "sha256": "1bd7a296bc48a86002fc6c7d86398b11f8933fefd2015879d687749061d9222d"
+}
