@@ -18,7 +18,7 @@ from herokutl.tl.types import (
 )
 from .. import loader, utils
 
-__version__ = (1, 0, 0)
+__version__ = (1, 0, 1)
 
 
 @loader.tds
@@ -132,7 +132,7 @@ class VetkaEmojiMod(loader.Module):
     def _help(self):
         prefix = escape(self.get_prefix()) if hasattr(self, "get_prefix") else "."
         return (
-            "<b>VetkaEmoji 2.0 | Инструкция</b>\n\n"
+            f"<b>VetkaEmoji v{'.'.join(map(str, __version__))} | Инструкция</b>\n\n"
             "Импортируй целые emoji-паки и получай HTML для оформления модулей.\n\n"
             f"{self._icon('folder')} <b>Быстрый старт</b>\n"
             f"<code>{prefix}vemojipack https://t.me/addemoji/RestrictedEmoji</code>\n"
