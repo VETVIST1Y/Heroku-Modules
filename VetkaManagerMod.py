@@ -2,7 +2,7 @@
 # meta banner: https://i.ibb.co/LzxQnw6b/50-F38-A00-583-B-4907-A5-E6-8-E320-E71-C9-C9.png
 # scope: heroku_only
 
-__version__ = (1, 0, 0)
+__version__ = (1, 0, 1)
 import copy
 import io
 import logging
@@ -151,7 +151,7 @@ class VetkaManagerMod(loader.Module):
     @loader.owner
     async def vmanager(self, message):
         """Управление и анализ модулей — команды и состояние."""
-        text = '<b>VetkaManager · 1.0.0</b>\n\n<b>Каталог</b>\n<code>.vmods</code> · <code>.vmodshelp</code>\n\n<b>Анализ кода</b>\n<code>.vcheck название</code> · <code>.vcheckall</code> · <code>.vcheckhelp</code>\n\n<b>Настройки</b>\n<code>.cfg VetkaManager</code>'
+        text = '<b>VetkaManager · 1.0.1</b>\n\n<b>Каталог</b>\n<code>.vmods</code> · <code>.vmodshelp</code>\n\n<b>Анализ кода</b>\n<code>.vcheck название</code> · <code>.vcheckall</code> · <code>.vcheckhelp</code>\n\n<b>Настройки</b>\n<code>.cfg VetkaManager</code>'
         text += f"\n\nЗагружено модулей: {len(self.allmodules.modules)}"
         await utils.answer(message, text)
 
@@ -163,6 +163,7 @@ class VetkaManagerMod(loader.Module):
 
     async def _modules_client_ready(self):
         self._owner_id = (await self._client.get_me()).id
+        self._menus = []
         self._tokens = weakref.WeakValueDictionary()
 
     def _banner(self, mod):
@@ -208,6 +209,7 @@ class VetkaManagerMod(loader.Module):
     async def _edit_view(self, call, text, rows, mod=None):
         try:
             await self._send_rich_edit(call, text, rows, mod)
+            return True
         except Exception:
             logging.getLogger(__name__).exception("VetkaModules rich edit failed")
             await call.answer("Не удалось обновить Rich Message. Подробности в логах.", show_alert=True)
@@ -275,9 +277,9 @@ class VetkaManagerMod(loader.Module):
             nav.append(self._btn("Далее ▶️", self._page, page + 1, chat_id))
         if nav:
             rows.append(nav)
-        rows += [[self._btn("🔄 Обновить", self._page, page, chat_id)],
-                 [self._btn("❌ Закрыть", self._close)]]
-        text = (f"<b>VetkaModules</b> <code>v1.0.0</code>\n"
+        rows += [[self._btn("🔄 Обновить", self._page, page, chat_id, True)],
+                 [self._btn("❌ Закрыть", self._close, chat_id)]]
+        text = (f"<b>VetkaManager</b> <code>v1.0.1</code>\n"
                 "<i>Управление модулями</i>\n\n"
                 f"• <b>Загружено:</b> <code>{len(mods)}</code>\n"
                 f"• <b>Страница:</b> <code>{page + 1} / {pages}</code>")
@@ -300,21 +302,35 @@ class VetkaManagerMod(loader.Module):
                                       reply_markup=rows, force_me=True, ttl=600)
         if not form:
             return
+        # Rich edits register callbacks without the original Heroku unit_id.
+        self._menus = (self._menus + [(chat_id, form)])[-64:]
         if getattr(form, "inline_message_id", None):
             try:
                 await self._send_rich_edit(form, text, rows)
             except Exception:
                 logging.getLogger(__name__).exception("VetkaModules initial rich edit failed; regular menu retained")
 
-    async def _close(self, call):
+    async def _close(self, call, chat_id):
         if not await self._owner(call):
             return
-        try:
-            result = await call.delete()
-            if result is not False:
-                return
-        except Exception:
-            logging.getLogger(__name__).debug("VetkaModules delete failed", exc_info=True)
+        target = getattr(call, "inline_message_id", None)
+        if target is None:
+            return await call.answer("Открой меню заново через .vmods", show_alert=True)
+        # TL IDs can be unhashable. Match the full ID, never just the chat.
+        for chat, form in reversed(self._menus):
+            if chat != chat_id or getattr(form, "inline_message_id", None) != target:
+                continue
+            try:
+                if await form.delete() is not False:
+                    try:
+                        await form.unload()
+                        await call.answer("Меню закрыто")
+                    except Exception:
+                        logging.getLogger(__name__).debug("Menu cleanup failed", exc_info=True)
+                    return
+            except Exception:
+                logging.getLogger(__name__).debug("Menu deletion failed", exc_info=True)
+            break
         try:
             bot = next((obj for obj in (getattr(self.inline, "bot", None),
                                         getattr(self.inline, "_bot", None),
@@ -332,11 +348,12 @@ class VetkaManagerMod(loader.Module):
             logging.getLogger(__name__).exception("VetkaModules close failed")
             await call.answer("Не удалось закрыть меню. Удалите сообщение вручную.", show_alert=True)
 
-    async def _page(self, call, page, chat_id):
+    async def _page(self, call, page, chat_id, refresh=False):
         if not await self._owner(call):
             return
         text, rows = self._list_view(page, chat_id)
-        await self._edit_view(call, text, rows)
+        if await self._edit_view(call, text, rows) and refresh:
+            await call.answer("Список обновлён")
 
     async def _details(self, call, token, page, chat_id):
         if not await self._owner(call):
@@ -469,7 +486,7 @@ class VetkaManagerMod(loader.Module):
         prefix = escape(self.get_prefix())
         await utils.answer(
             message,
-            f"<b>VetkaModules</b> <code>v1.0.0</code>\n"
+            f"<b>VetkaManager</b> <code>v1.0.1</code>\n"
             "<b>Краткая инструкция</b>\n\n"
             f"<code>{prefix}vmods</code> — <b>список модулей.</b>\n"
             "<i>↳ Нажмите название, чтобы увидеть команды и версию.</i>\n\n"
