@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "layout": "compact",
+  "html": "<tg-emoji emoji-id=\"5431449001532594346\">⚡️</tg-emoji> <b>VetkaManager | v1.0.1 · Обновление</b>\n\nИсправили ошибку <code>msg not found</code> в меню <code>.vmods</code>. Теперь кнопка «Закрыть» убирает меню и после перехода на другую страницу.\n\n<tg-emoji emoji-id=\"5334882760735598374\">📝</tg-emoji> <b>Что ещё изменилось</b>\n• После нажатия «Обновить» появляется подтверждение «Список обновлён», даже если количество модулей осталось прежним.\n• В заголовке каталога теперь указаны VetkaManager и версия 1.0.1.\n\nПосле установки открой новое меню командой <code>.vmods</code>.\n\n<b>Юзербот:</b> <tg-emoji emoji-id=\"5393588431026674882\">🪐</tg-emoji><tg-emoji emoji-id=\"5352934134618549768\">🪐</tg-emoji><tg-emoji emoji-id=\"5352663371290271790\">🪐</tg-emoji><tg-emoji emoji-id=\"5350822883314655367\">🪐</tg-emoji>\n<tg-emoji emoji-id=\"5190498849440931467\">👨‍💻</tg-emoji> <b>Разработчик:</b> <a href=\"https://t.me/dima_vetvistiy\">@dima_vetvistiy</a>\n<tg-emoji emoji-id=\"5346181118884331907\">📱</tg-emoji> <b>Исходный код:</b> <a href=\"https://github.com/VETVIST1Y/Heroku-Modules/blob/main/VetkaManagerMod.py\">GitHub</a>\n\n#VetkaManager #HerokuModules",
+  "file": "VetkaManagerMod.py",
+  "commit": "e4304f8d85ad4631f22436ff046d899c88c1d54f",
+  "sha256": "056f85e719be77dfb708ad949909a91553e2d14ec10ae16ade8e9b8c4281371e"
+}
