@@ -1,0 +1,26 @@
+name: Render archive previews
+on:
+  push:
+    branches: [main]
+    paths: [docs/archive-demo.zip]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          echo "$(git hash-object docs/archive-demo.zip)" | grep -Fx 'a31a93b6bd2a4abf4dc303a6b4b7e4d811e623d2'
+          unzip -q docs/archive-demo.zip -d "$RUNNER_TEMP/sample"
+          for size in 960,660 432,744; do
+            google-chrome --headless --disable-gpu --no-first-run --hide-scrollbars --virtual-time-budget=3000 --window-size=$size --screenshot="archive-${size%,*}.png" "file://$RUNNER_TEMP/sample/index.html"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-previews
+          path: archive-*.png
+          if-no-files-found: error
