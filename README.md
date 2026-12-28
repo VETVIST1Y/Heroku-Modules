@@ -77,6 +77,15 @@
 | [**VetkaModules**](VetkaModulesMod.py) | Показывает установленные модули и позволяет управлять ими | `.vmods` |
 | [**VetkaCheck**](VetkaCheckMod.py) | Анализирует файл, HTTPS-ссылку или установленный модуль | `.vcheck` |
 | [**VetkaUpload**](VetkaUploadMod.py) | Загружает фото на ImgBB и возвращает прямую ссылку | `.upload` |
+| [**VetkaIP**](VetkaIPMod.py) | Сравнивает геолокацию IPv4 и IPv6, открывает метки в Google Maps и Apple Maps | `.vip` |
+
+### VetkaIP 1.0.0
+
+Укажи один публичный IP или пару IPv4 и IPv6 через пробел. Например, `.vip 8.8.8.8 2001:4860:4860::8888`. Для своих адресов используй Избранное. По умолчанию IP получают IPWho.is и DB-IP. Источники можно изменить в `.cfg`. Карты получают координаты при открытии ссылки. Метки показывают примерное расположение сети. Справка — `.viphelp`.
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaIPMod.py
+```
 
 ### Установка из файла на примере VetkaCircle
 

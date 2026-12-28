@@ -54,6 +54,15 @@ Download the raw Python file, send it as a document to Saved Messages and reply 
 | [**VetkaModules**](VetkaModulesMod.py) | Manage installed modules | `.vmods` |
 | [**VetkaCheck**](VetkaCheckMod.py) | Review files, URLs or installed modules | `.vcheck` |
 | [**VetkaUpload**](VetkaUploadMod.py) | Share images via ImgBB | `.upload` |
+| [**VetkaIP**](VetkaIPMod.py) | Compare IPv4 and IPv6 locations in Google Maps and Apple Maps | `.vip` |
+
+### VetkaIP 1.0.0
+
+Enter one public IP or a pair, e.g. `.vip 8.8.8.8 2001:4860:4860::8888`. Use Saved Messages for personal IPs. IPWho.is and DB-IP receive addresses by default. Configure providers in `.cfg`. Map links share coordinates when opened. Locations are approximate network estimates. See `.viphelp`.
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaIPMod.py
+```
 
 **Circle** requires FFmpeg and FFprobe. Reply to a video up to 100 MiB with `.circle`, `.circle @username` or `.circleonce @username`. It center-crops the first 59.9 seconds.
 
