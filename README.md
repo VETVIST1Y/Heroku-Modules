@@ -1,34 +1,67 @@
-<h1 align="center">Vetka · Heroku Modules</h1>
+![Vetka by VETVIST1Y](docs/vetka.jpg)
 
-<p align="center"><b>Модули для Heroku Userbot в Telegram</b></p>
-<p align="center"><a href="#catalog">Каталог</a>　/　<a href="#install">Установка</a>　/　<a href="https://t.me/HerokuModulesRU">Канал Vetka</a>　/　<a href="https://github.com/VETVIST1Y">VETVIST1Y</a></p>
+# Vetka · Модули для Heroku Userbot
+
+[Каталог](#catalog) · [Установка](#install) · [История обновлений](CHANGELOG.md) · [Telegram](https://t.me/HerokuModulesRU) · [English](README.en.md)
+
+[![Проверка Python и ссылок](https://github.com/VETVIST1Y/Heroku-Modules/actions/workflows/vetka.yml/badge.svg)](https://github.com/VETVIST1Y/Heroku-Modules/actions/workflows/vetka.yml)
 
 <a id="catalog"></a>
-## Комплекты
 
-Каждый комплект работает отдельно. Выбирай его или соответствующие отдельные модули — команды совпадают.
+## С чего начать
 
-| Комплект | Что объединяет | Меню |
+| Задача | Установи | Открой |
 | --- | --- | --- |
-| [**VetkaArchivePlus 1.0.0**](VetkaArchivePlusMod.py) | VetkaArchive, VetkaExport и VetkaTimeSearch — ZIP, TXT и поиск по истории | `.vap` |
-| [**VetkaManager 1.0.1**](VetkaManagerMod.py) | VetkaModules и VetkaCheck — каталог и статический анализ кода | `.vmanager` |
-| [**VetkaNotify 1.0.0**](VetkaNotifyMod.py) | VetkaWatch и VetkaMention — события чатов, упоминания и автоответы | `.vnotify` |
+| Узнавать об упоминаниях и изменениях в чатах, настроить автоответы | [**VetkaNotify**](VetkaNotifyMod.py) · 1.0.0 | `.vnotify` |
+| Найти сообщение по дате или сохранить переписку вместе с медиа | [**VetkaArchivePlus**](VetkaArchivePlusMod.py) · 1.0.0 | `.vap` |
+| Посмотреть установленные модули и проверить их код | [**VetkaManager**](VetkaManagerMod.py) · 1.0.1 | `.vmanager` |
 
-Перед переходом дождись окончания активных задач, сохрани резервную копию и выгрузи только модули из выбранной строки через `.unloadmod ИмяМодуля`. При первом запуске комплект копирует доступные настройки из базы Heroku. Проверь их в `.cfg`. Для VetkaNotify сохраняются прежние пути к журналу Watch и медиа Mention. При откате новые настройки автоматически обратно не переносятся.
+### Как выглядит архив
 
-```
-.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaArchivePlusMod.py
-```
+<p align="center"><img src="docs/archive-960.png" width="69%" alt="VetkaArchive · Desktop"> <img src="docs/archive-432.png" width="27%" alt="VetkaArchive · Mobile"></p>
 
-```
-.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaManagerMod.py
-```
+**Попробуй без установки** · [Скачай демоархив](https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/docs/archive-demo.zip), распакуй его и открой `index.html`. Внутри 12 тестовых сообщений с фото, голосовым и видео. Найди слово «полосы» или открой `read.html` для просмотра без скриптов.
+
+<a id="install"></a>
+
+## Установка
+
+Открой исходник по ссылке в таблице и проверь код. Модуль запускается с доступом к юзерботу. Скопируй одну из команд ниже и отправь её в «Избранное». Префикс в примерах — точка.
+
+> **Если уже пользуешься отдельными модулями**, дождись окончания задач, сделай резервную копию и выгрузи только те модули, которые заменяет выбранный комплект. Команда — `.unloadmod ИмяМодуля`. Иначе команды будут совпадать.
+
+### VetkaNotify
+
+Заменяет VetkaWatch и VetkaMention. `.vnotify` показывает, включены ли мониторинг и упоминания.
 
 ```
 .dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaNotifyMod.py
 ```
 
-## Выбери модуль
+### VetkaArchivePlus
+
+Заменяет VetkaArchive, VetkaExport и VetkaTimeSearch. `.varchive --last 100` откроет меню архива последних 100 сообщений. Перед отправкой ZIP в Избранное модуль покажет оценку размера.
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaArchivePlusMod.py
+```
+
+### VetkaManager
+
+Заменяет VetkaModules и VetkaCheck. `.vmods` открывает каталог. `.vcheck VetkaNotify` покажет участки кода для ручной проверки. Статический анализ не гарантирует безопасность.
+
+```
+.dlmod https://raw.githubusercontent.com/VETVIST1Y/Heroku-Modules/main/VetkaManagerMod.py
+```
+
+<details>
+<summary>Перенос настроек и возврат к отдельным модулям</summary>
+
+При первом запуске комплект копирует доступные настройки из базы Heroku. Проверь их в `.cfg`. VetkaNotify сохраняет пути к журналу Watch и медиа Mention. При возврате к отдельным модулям изменения автоматически обратно не переносятся.
+
+</details>
+
+## Отдельные модули
 
 Нажми на название, чтобы открыть исходный код. В примерах используется префикс `.`.
 
@@ -45,8 +78,7 @@
 | [**VetkaCheck**](VetkaCheckMod.py) | Анализирует файл, HTTPS-ссылку или установленный модуль | `.vcheck` |
 | [**VetkaUpload**](VetkaUploadMod.py) | Загружает фото на ImgBB и возвращает прямую ссылку | `.upload` |
 
-<a id="install"></a>
-## Установка на примере VetkaCircle
+### Установка из файла на примере VetkaCircle
 
 1. Открой [VetkaCircleMod.py](VetkaCircleMod.py), проверь код и скачай файл через **Download raw file**.
 2. Отправь файл документом в «Избранное» в Telegram и ответь на него командой `.lm`.
@@ -64,11 +96,11 @@ VetkaCircle берёт первые 59,9 секунды и обрезает ка
 
 > **Перед загрузкой фото** укажи свой ключ ImgBB в настройках VetkaUpload. Команда `.upload` отправляет изображение на сторонний сервис. Фото смогут открыть люди, у которых есть ссылка.
 
-## Уведомления VetkaWatch
+### Уведомления VetkaWatch и VetkaNotify
 
 Добавь инлайн-бота Heroku в закрытую группу. Все её участники увидят имена и ID из уведомлений. В этой группе отправь `.vwset`, затем `.vwtest` и `.vwon`. Первая сверка запоминает диалоги без рассылки. Исчезновение из списка подтверждается двумя полными сверками и само по себе не доказывает исключение.
 
-В `.cfg` → **VetkaWatch** параметры `watch_*` управляют наблюдением, а `notify_*` — отправкой уведомлений. Например, отключи `notify_channels`, чтобы события каналов оставались только в журнале. Модуль хранит метаданные в SQLite без текста переписок. Команды `.vwlogs` и `.vwstats` отправляют результаты в Избранное. Остановка — `.vwoff`.
+В `.cfg` → **VetkaWatch** или **VetkaNotify** параметры `watch_*` управляют наблюдением, а `notify_*` — отправкой уведомлений. Например, отключи `notify_channels`, чтобы события каналов оставались только в журнале. Модуль хранит метаданные в SQLite без текста переписок. Команды `.vwlogs` и `.vwstats` отправляют результаты в Избранное. Остановка — `.vwoff`.
 
 <details>
 <summary>Другие модули коллекции</summary>
